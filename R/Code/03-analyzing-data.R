@@ -2,23 +2,27 @@
 # 03. Data Analysis
 
 # Libraries -----
-# library(haven)
-# library(dplyr)
-# library(modelsummary)
-# library(stargazer)
-# library(ggplot2)
-# library(tidyr)
+
+{
+    library(haven)
+    library(dplyr)
+    library(modelsummary)
+    library(stargazer)
+    library(ggplot2)
+    library(tidyr)  
+}
+
 
 # Load data -----
 #household level data
-data_path <- "ADD-YOUR-PATH"
+data_path <- ("C:/Users/shann/OneDrive/Documents/GitHub/GitHub-rrf-25/R/DataWork/Data")
 hh_data   <- read_dta(file.path(data_path, "Final/TZA_CCT_analysis.dta"))
 
 # secondary data 
 secondary_data <- read_dta(file.path(data_path, "Final/TZA_amenity_analysis.dta")) %>%
     mutate(district = as_factor(district))
 
-# Exercise 1 and 2: Create graph of area by district -----
+# Exercise 1 and 2: Create graph of area by district ----- EXPLORATORY PHASE
 
 # Bar graph by treatment for all districts
 # Ensure treatment is a factor for proper labeling
@@ -28,8 +32,56 @@ hh_data_plot <- hh_data %>%
 
 # Create the bar plot
 # Create the bar plot
-ggplot(hh_data_plot, aes(......) +
-           geom_bar(......) +
+ggplot(hh_data_plot, aes(x= district, 
+                         y= area_acre_w,
+                         fill = treatment)) + 
+           geom_bar(stat = "summary", 
+                    fun = "mean",
+                    position = "dodge")
+
+
+library(ggplot2)
+
+ggplot(hh_data_plot, aes(x = district, 
+                         y = area_acre_w,
+                         fill = treatment)) + 
+    # Bars (mean per group)
+    stat_summary(fun = "mean", geom = "bar", 
+                 position = position_dodge(), 
+                 color = "black") + 
+    
+    # Labels on bars
+    stat_summary(fun = "mean", geom = "text", 
+                 aes(label = round(..y.., 1)), 
+                 position = position_dodge(width = 0.9), 
+                 vjust = -0.5, family = "Times New Roman") +
+    
+    # Titles and labels
+    labs(title = "Area by District",
+         subtitle = "Exploratory Analysis",
+         x = NULL,
+         y = "Average area cultivated (Acre)",
+         fill = NULL) +   # removes "Treatment Group" legend title
+    
+    # Custom colors
+    scale_fill_manual(values = c("Control" = "#1f77b4", 
+                                 "Treatment" = "#ff7f0e")) +
+    
+    # Theme
+    theme_minimal(base_family = "Arial") +
+    theme(
+        plot.title = element_text(hjust = 0.5, size = 14, face = "bold"),
+        plot.subtitle = element_text(hjust = 0.5, size = 12, face = "italic"),
+        axis.text.x = element_text(angle = 0, hjust = 0.5),   # horizontal x labels
+        legend.position = "bottom",                          
+        legend.direction = "horizontal"
+    )
+
+
+#Basics: Data, Aesthetics, specific requirements.
+
+           
+           
            geom_text(......) +  # Add text labels
            facet_wrap(......) +  # Facet by district
            labs(title = "Area cultivated by treatment assignment across districts",
