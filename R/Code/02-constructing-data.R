@@ -8,7 +8,6 @@ library(haven)
 
 #### Read data ----
 
-data_path <- ("C:/Users/shann/OneDrive/Documents/GitHub/GitHub-rrf-25/R/DataWork/Data")
 
 # Preliminary - Load data
 # Load HH data

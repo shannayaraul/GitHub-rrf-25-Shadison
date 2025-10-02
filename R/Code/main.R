@@ -21,11 +21,11 @@ library(RColorBrewer) # color palettes
 # this is the second root of the project, the first root is the code whose directory 
 # is already being handled by the rstudio project.
 
-data_path <- "the path for your data"
+data_path <- "C:/Users/shann/OneDrive/Documents/GitHub/GitHub-rrf-25-Shadison/R"
+
 
 # Run the R scripts ----
 
-source("the path of your scripts")
-
-
-
+source("Code/01-processing-data.R")
+source("Code/02-constructing-data.R")
+source("Code/03-analyzing-data.R")
